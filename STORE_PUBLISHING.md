@@ -26,8 +26,8 @@ A living checklist tracking everything needed to publish **MediaControll** to th
 ---
 
 ## Phase 1 — Account & Naming
-- [ ] Sign up for a free Individual Developer account at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com) (no $19 fee; Microsoft account + government ID/selfie verification)
-- [ ] Wait for identity verification approval
+- [x] Sign up for a free Individual Developer account at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com) (no $19 fee; Microsoft account + government ID/selfie verification)
+- [ ] Confirm identity verification is approved
 - [ ] Decide on final Store app name (note: `MediaControll` has two `l`s — decide whether to keep it, fix to `MediaControl`, or pick a brand name like `MediaCard` / `TrayPlay` / `MiniMedia`)
 - [ ] Reserve the app name in Microsoft Partner Center
 
@@ -56,8 +56,9 @@ A living checklist tracking everything needed to publish **MediaControll** to th
   - [x] `uap5:StartupTask` declaration for Store-compliant auto-start (`MediaControllStartup`)
   - [ ] Replace placeholder `Name` and `Publisher` with exact Partner Center values
 - [x] Add self-contained packaging script (`scripts/build-msix.ps1`)
-- [ ] Install Windows SDK (`winget install --id Microsoft.WindowsSDK.10.0.26100 -e`) to get `makeappx.exe`
-- [ ] Build `.msix`, test installing/uninstalling locally, and run **Windows App Certification Kit (WACK)**
+- [x] Install Windows SDK (`10.0.26100.7705` — provides `makeappx.exe` and WACK `appcert.exe`)
+- [x] Verify self-contained test MSIX build (`dist\MediaControll_win-x64.msix` packed cleanly with 0 errors)
+- [ ] Rebuild `.msix` with final Partner Center identity, test installing/uninstalling locally, and run **Windows App Certification Kit (WACK)**
 
 ## Phase 5 — Store Listing & Submission
 - [x] Add Privacy Policy (`PRIVACY.md` — zero data collected; link via GitHub)

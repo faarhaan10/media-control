@@ -1,7 +1,8 @@
 param(
     [string]$Runtime = "win-x64",
     [string]$Configuration = "Release",
-    [switch]$SkipPublish
+    [switch]$SkipPublish,
+    [switch]$NoRestore
 )
 
 Set-StrictMode -Version Latest
@@ -25,7 +26,18 @@ if (-not $SkipPublish) {
     New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
     Write-Output "Publishing self-contained $Runtime ($Configuration)..."
-    dotnet publish (Join-Path $root "MediaControll.csproj") -c $Configuration -r $Runtime --self-contained true -o $stageDir
+    $publishArgs = @(
+        "publish",
+        (Join-Path $root "MediaControll.csproj"),
+        "-c", $Configuration,
+        "-r", $Runtime,
+        "--self-contained", "true",
+        "-o", $stageDir
+    )
+    if ($NoRestore) {
+        $publishArgs += "--no-restore"
+    }
+    dotnet @publishArgs
     if ($LASTEXITCODE -ne 0) {
         throw "dotnet publish failed with exit code $LASTEXITCODE"
     }
