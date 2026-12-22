@@ -250,6 +250,7 @@ public sealed class MediaSessionService : IDisposable
                 Title: title,
                 Artist: artist,
                 SourceApp: sourceApp,
+                SourceAppId: session.SourceAppUserModelId ?? string.Empty,
                 AlbumArt: albumArt,
                 CanPlayPause: canPlayPause,
                 CanNext: canNext,

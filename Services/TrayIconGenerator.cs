@@ -90,7 +90,7 @@ public sealed class TrayIconGenerator : IDisposable
         switch (state)
         {
             case TrayPlaybackState.Playing:
-                DrawEqualizerBars(graphics, primaryColor, playingAccent);
+                DrawPausedBarsWithDot(graphics, primaryColor, playingAccent);
                 break;
 
             case TrayPlaybackState.Paused:
@@ -114,7 +114,7 @@ public sealed class TrayIconGenerator : IDisposable
         }
     }
 
-    private static void DrawEqualizerBars(
+    private static void DrawPausedBarsWithDot(
         Drawing.Graphics g,
         Drawing.Color barColor,
         Drawing.Color accentColor)
@@ -122,30 +122,35 @@ public sealed class TrayIconGenerator : IDisposable
         using var barBrush = new Drawing.SolidBrush(barColor);
         using var accentBrush = new Drawing.SolidBrush(accentColor);
 
-        // Three crisp rounded vertical bars with a bright emerald dot indicator.
-        using (var path1 = CreateRoundedRect(4.5f, 12f, 5f, 15f, 2.5f))
+        // Style #6: Two clean rounded pill bars + subtle emerald active status dot.
+        using (var path1 = CreateRoundedRect(6.5f, 7.0f, 5.6f, 18.5f, 2.8f))
             g.FillPath(barBrush, path1);
 
-        using (var path2 = CreateRoundedRect(13.5f, 5f, 5f, 22f, 2.5f))
+        using (var path2 = CreateRoundedRect(15.5f, 7.0f, 5.6f, 18.5f, 2.8f))
             g.FillPath(barBrush, path2);
 
-        using (var path3 = CreateRoundedRect(22.5f, 10f, 5f, 17f, 2.5f))
-            g.FillPath(barBrush, path3);
-
-        // Subtle green active dot near top-right.
-        g.FillEllipse(accentBrush, 22f, 2f, 8f, 8f);
+        // Subtle emerald dot near top-right.
+        g.FillEllipse(accentBrush, 22.5f, 3.5f, 7.0f, 7.0f);
     }
 
     private static void DrawPlayTriangle(Drawing.Graphics g, Drawing.Color color)
     {
+        // Soft rounded play triangle matching Style #6.
         using var brush = new Drawing.SolidBrush(color);
+        using var pen = new Drawing.Pen(color, 3.6f)
+        {
+            LineJoin = LineJoin.Round,
+            StartCap = LineCap.Round,
+            EndCap = LineCap.Round
+        };
         var points = new[]
         {
-            new Drawing.PointF(9f, 5.5f),
-            new Drawing.PointF(26f, 16f),
-            new Drawing.PointF(9f, 26.5f)
+            new Drawing.PointF(9.5f, 7.5f),
+            new Drawing.PointF(24.5f, 16.0f),
+            new Drawing.PointF(9.5f, 24.5f)
         };
         g.FillPolygon(brush, points);
+        g.DrawPolygon(pen, points);
     }
 
     private static void DrawIdleNote(Drawing.Graphics g, Drawing.Color color)

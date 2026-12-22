@@ -44,6 +44,11 @@ public partial class App : System.Windows.Application
         _flyoutWindow.PlayPauseRequested += (_, _) => _ = _mediaService.TogglePlayPauseAsync();
         _flyoutWindow.NextRequested += (_, _) => _ = _mediaService.NextAsync();
         _flyoutWindow.PreviousRequested += (_, _) => _ = _mediaService.PreviousAsync();
+        _flyoutWindow.OpenSourceAppRequested += (_, _) =>
+        {
+            AppActivationService.ActivateSourceApp(_mediaService.CurrentState);
+            _flyoutWindow.Hide();
+        };
 
         // Wire tray icon interactions.
         _trayService.LeftClicked += (_, clickUtc) => _flyoutWindow.ToggleFlyout(fromTrayClick: true, clickUtc: clickUtc);
@@ -105,6 +110,7 @@ public partial class App : System.Windows.Application
                 Title: "Sample Track",
                 Artist: "Sample Artist",
                 SourceApp: "Spotify",
+                SourceAppId: "Spotify.exe",
                 AlbumArt: null,
                 CanPlayPause: true,
                 CanNext: true,

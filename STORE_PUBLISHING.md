@@ -16,10 +16,11 @@ A living checklist tracking everything needed to publish **MediaControll** to th
 - [x] Right-click dark context menu (Play/Pause, Next, Previous, Start with Windows, Exit)
 - [x] Global hotkey (`Ctrl + Alt + M`) to toggle flyout
 - [x] Single-instance mutex protection
+- [x] Clickable banner (album art / track title) to focus the playing app
 - [x] Local Git repository & GitHub-ready files (`.gitignore`, `README.md`)
+- [x] Push repository to GitHub
 
 ### Pending
-- [ ] Push repository to GitHub
 - [ ] Complete Phases 1–5 below when ready for Store submission
 
 ---

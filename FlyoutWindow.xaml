@@ -118,11 +118,16 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Album Art (78x78, rounded 8px) -->
-                <Grid Grid.Column="0"
+                <!-- Album Art (78x78, rounded 8px) — clickable to open source app -->
+                <Grid x:Name="AlbumArtBanner"
+                      Grid.Column="0"
                       Width="78"
                       Height="78"
-                      VerticalAlignment="Center">
+                      VerticalAlignment="Center"
+                      Background="Transparent"
+                      MouseLeftButtonUp="OnBannerClick"
+                      MouseEnter="OnBannerMouseEnter"
+                      MouseLeave="OnBannerMouseLeave">
                     <Border Background="#1F1F26"
                             CornerRadius="8"
                             BorderBrush="#1AFFFFFF"
@@ -156,44 +161,47 @@
                 <Grid Grid.Column="1" Margin="14,0,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <!-- Source app label -->
-                    <TextBlock x:Name="SourceText"
-                               Grid.Row="0"
-                               FontFamily="Segoe UI Variable Text, Segoe UI"
-                               FontSize="10"
-                               FontWeight="SemiBold"
-                               Foreground="#7C7C8A"
-                               TextTrimming="CharacterEllipsis"
-                               Margin="0,0,0,1"
-                               Visibility="Collapsed" />
+                    <!-- Clickable track info banner (Source / Title / Artist) -->
+                    <StackPanel x:Name="TrackInfoBanner"
+                                Grid.Row="0"
+                                Background="Transparent"
+                                MouseLeftButtonUp="OnBannerClick"
+                                MouseEnter="OnBannerMouseEnter"
+                                MouseLeave="OnBannerMouseLeave">
+                        <!-- Source app label -->
+                        <TextBlock x:Name="SourceText"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#7C7C8A"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,0,0,1"
+                                   Visibility="Collapsed" />
 
-                    <!-- Track Title -->
-                    <TextBlock x:Name="TitleText"
-                               Grid.Row="1"
-                               Text="Nothing playing"
-                               FontFamily="Segoe UI Variable Display, Segoe UI"
-                               FontSize="13.5"
-                               FontWeight="SemiBold"
-                               Foreground="#F4F4F6"
-                               TextTrimming="CharacterEllipsis" />
+                        <!-- Track Title -->
+                        <TextBlock x:Name="TitleText"
+                                   Text="Nothing playing"
+                                   FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F4F4F6"
+                                   TextTrimming="CharacterEllipsis" />
 
-                    <!-- Artist -->
-                    <TextBlock x:Name="ArtistText"
-                               Grid.Row="2"
-                               Text="Play media in any app"
-                               FontFamily="Segoe UI Variable Text, Segoe UI"
-                               FontSize="11.5"
-                               Foreground="#9A9AA8"
-                               TextTrimming="CharacterEllipsis"
-                               Margin="0,1,0,0" />
+                        <!-- Artist -->
+                        <TextBlock x:Name="ArtistText"
+                                   Text="Play media in any app"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI"
+                                   FontSize="11.5"
+                                   Foreground="#9A9AA8"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,1,0,0" />
+                    </StackPanel>
 
                     <!-- Playback controls: strictly Previous / Play-Pause / Next -->
-                    <StackPanel Grid.Row="3"
+                    <StackPanel Grid.Row="1"
                                 Orientation="Horizontal"
                                 VerticalAlignment="Bottom"
                                 HorizontalAlignment="Left"
@@ -216,15 +224,25 @@
                                 Click="OnPlayPauseClick">
                             <Grid Width="13" Height="13">
                                 <Path x:Name="PlayIcon"
-                                      Data="M8 5v14l11-7z"
+                                      Data="M7.5 6.3c0-1.1 1.2-1.78 2.15-1.2l9.2 5.7c.9.55.9 1.85 0 2.4l-9.2 5.7c-.95.58-2.15-.1-2.15-1.2V6.3z"
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                       Stretch="Uniform"
                                       Margin="1.5,0,0,0" />
-                                <Path x:Name="PauseIcon"
-                                      Data="M6 19h4V5H6v14zm8-14v14h4V5h-4z"
-                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      Stretch="Uniform"
-                                      Visibility="Collapsed" />
+                                <StackPanel x:Name="PauseIcon"
+                                            Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="Collapsed">
+                                    <Border Width="3.5"
+                                            Height="11.5"
+                                            CornerRadius="1.75"
+                                            Margin="0,0,2.5,0"
+                                            Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    <Border Width="3.5"
+                                            Height="11.5"
+                                            CornerRadius="1.75"
+                                            Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                </StackPanel>
                             </Grid>
                         </Button>
 

@@ -1,10 +1,9 @@
 # MediaControll
-
 An ultra-minimal compact dark-card Windows 11 media controller that lives in your system tray and works with any app supporting Windows System Media Transport Controls (Spotify, Chrome, Edge, Firefox, VLC, Apple Music, Media Player, and more).
 
 ## Features
 - **Minimal dark flyout card** (`344 × 108 px`): album art, source label, track title, artist, and **Previous / Play-Pause / Next** buttons only.
-- **Dynamic tray icon:** changes between **Playing** (equalizer bars + green dot), **Paused** (play triangle), and **Idle** (muted note), adapting to light/dark Windows taskbar themes.
+- **Dynamic tray icon:** changes between **Playing** (two rounded pause bars + green dot), **Paused** (rounded play triangle), and **Idle** (muted note), adapting to light/dark Windows taskbar themes.
 - **Global hotkey:** `Ctrl + Alt + M` toggles the flyout from anywhere.
 - **Start with Windows:** toggle directly from the tray right-click menu.
 - **Single-instance protection:** prevents duplicate tray icons.
@@ -17,6 +16,7 @@ An ultra-minimal compact dark-card Windows 11 media controller that lives in you
 | **Tray Double-click** | Play / Pause |
 | **Tray Middle-click** | Play / Pause |
 | **Tray Right-click** | Context menu (`Play`/`Pause`, `Next`, `Previous`, `Start with Windows`, `Exit`) |
+| **Click album art / track title** *(flyout open)* | Open / focus the playing app (e.g., Chrome, Spotify) |
 | **`Ctrl + Alt + M`** | Toggle flyout globally |
 | **`Esc`** *(flyout open)* | Hide flyout |
 | **`Space`** *(flyout open)* | Play / Pause |

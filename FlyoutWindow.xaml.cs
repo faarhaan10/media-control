@@ -21,10 +21,12 @@ public partial class FlyoutWindow : Window
     private static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
 
     private DateTime _lastDeactivatedUtc = DateTime.MinValue;
+    private bool _hasSession;
 
     public event EventHandler? PreviousRequested;
     public event EventHandler? PlayPauseRequested;
     public event EventHandler? NextRequested;
+    public event EventHandler? OpenSourceAppRequested;
 
     public FlyoutWindow()
     {
@@ -47,17 +49,27 @@ public partial class FlyoutWindow : Window
 
     public void UpdateState(MediaState state)
     {
+        _hasSession = state.HasSession;
+
         if (!state.HasSession)
         {
             SourceText.Visibility = Visibility.Collapsed;
             SourceText.Text = string.Empty;
 
             TitleText.Text = "Nothing playing";
+            TitleText.TextDecorations = null;
+            TitleText.Foreground = TitleDefaultBrush;
             ArtistText.Text = "Play media in any app";
+            ArtistText.Visibility = Visibility.Visible;
 
             AlbumArtBrush.ImageSource = null;
             AlbumArtRect.Visibility = Visibility.Collapsed;
             FallbackArtIcon.Visibility = Visibility.Visible;
+
+            AlbumArtBanner.Cursor = System.Windows.Input.Cursors.Arrow;
+            AlbumArtBanner.ToolTip = null;
+            TrackInfoBanner.Cursor = System.Windows.Input.Cursors.Arrow;
+            TrackInfoBanner.ToolTip = null;
 
             PlayIcon.Visibility = Visibility.Visible;
             PauseIcon.Visibility = Visibility.Collapsed;
@@ -68,6 +80,15 @@ public partial class FlyoutWindow : Window
             NextButton.IsEnabled = false;
             return;
         }
+
+        string bannerTip = string.IsNullOrWhiteSpace(state.SourceApp)
+            ? "Click to open app"
+            : $"Click to open {state.SourceApp}";
+
+        AlbumArtBanner.Cursor = System.Windows.Input.Cursors.Hand;
+        AlbumArtBanner.ToolTip = bannerTip;
+        TrackInfoBanner.Cursor = System.Windows.Input.Cursors.Hand;
+        TrackInfoBanner.ToolTip = bannerTip;
 
         if (!string.IsNullOrWhiteSpace(state.SourceApp))
         {
@@ -189,6 +210,40 @@ public partial class FlyoutWindow : Window
                 e.Handled = true;
                 break;
         }
+    }
+
+    private static readonly System.Windows.Media.SolidColorBrush TitleDefaultBrush = CreateFrozenBrush(244, 244, 246);
+    private static readonly System.Windows.Media.SolidColorBrush TitleHoverBrush = CreateFrozenBrush(255, 255, 255);
+
+    private static System.Windows.Media.SolidColorBrush CreateFrozenBrush(byte r, byte g, byte b)
+    {
+        var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b));
+        brush.Freeze();
+        return brush;
+    }
+
+    private void OnBannerClick(object sender, MouseButtonEventArgs e)
+    {
+        if (!_hasSession)
+            return;
+
+        OpenSourceAppRequested?.Invoke(this, EventArgs.Empty);
+        e.Handled = true;
+    }
+
+    private void OnBannerMouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (!_hasSession)
+            return;
+
+        TitleText.Foreground = TitleHoverBrush;
+        TitleText.TextDecorations = TextDecorations.Underline;
+    }
+
+    private void OnBannerMouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        TitleText.Foreground = TitleDefaultBrush;
+        TitleText.TextDecorations = null;
     }
 
     private void OnPreviousClick(object sender, RoutedEventArgs e)
