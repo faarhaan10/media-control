@@ -1,0 +1,28 @@
+## Build & Publish Outputs
+bin/
+obj/
+publish/
+TestResults/
+*.log
+
+## Visual Studio / Editor
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+## MSIX / Store Packaging Artifacts
+*.msix
+*.msixupload
+*.msixbundle
+*.appx
+*.appxbundle
+*.appxupload
+*.cer
+*.pfx
+
+## OS Files
+Thumbs.db
+Desktop.ini

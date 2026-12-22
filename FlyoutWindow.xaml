@@ -1,0 +1,246 @@
+<Window x:Class="MediaControll.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MediaControll"
+        Width="372"
+        Height="136"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ShowActivated="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        KeyDown="OnWindowKeyDown"
+        Deactivated="OnWindowDeactivated">
+
+    <Window.Resources>
+        <!-- Minimal dark circular hover button for Prev / Next -->
+        <Style x:Key="TransportIconButton" TargetType="Button">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#D4D4DC" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg"
+                                Width="{TemplateBinding Width}"
+                                Height="{TemplateBinding Height}"
+                                CornerRadius="14"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#24FFFFFF" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#36FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.32" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Primary high-contrast circular Play / Pause button -->
+        <Style x:Key="PlayPauseCircleButton" TargetType="Button">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Background" Value="#F4F4F6" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#141418" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg"
+                                Width="{TemplateBinding Width}"
+                                Height="{TemplateBinding Height}"
+                                CornerRadius="16"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#D8D8E0" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.38" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- 14px transparent outer margin holds the soft drop shadow (visible card: 344 x 108) -->
+    <Grid Margin="14">
+        <Border x:Name="CardBorder"
+                Background="#F5141418"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                CornerRadius="12"
+                RenderTransformOrigin="0.5,1">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="CardTranslate" Y="0" />
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20"
+                                  ShadowDepth="4"
+                                  Direction="270"
+                                  Opacity="0.55"
+                                  Color="Black" />
+            </Border.Effect>
+
+            <Grid Margin="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="78" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Album Art (78x78, rounded 8px) -->
+                <Grid Grid.Column="0"
+                      Width="78"
+                      Height="78"
+                      VerticalAlignment="Center">
+                    <Border Background="#1F1F26"
+                            CornerRadius="8"
+                            BorderBrush="#1AFFFFFF"
+                            BorderThickness="1">
+                        <!-- Fallback minimalist music note -->
+                        <Path x:Name="FallbackArtIcon"
+                              Data="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+                              Fill="#5A5A68"
+                              Width="26"
+                              Height="26"
+                              Stretch="Uniform"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+                    </Border>
+
+                    <!-- Crisp rounded album cover image -->
+                    <Rectangle x:Name="AlbumArtRect"
+                               Width="78"
+                               Height="78"
+                               RadiusX="8"
+                               RadiusY="8"
+                               Visibility="Collapsed">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="AlbumArtBrush"
+                                        Stretch="UniformToFill" />
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Grid>
+
+                <!-- Metadata & Transport Controls -->
+                <Grid Grid.Column="1" Margin="14,0,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Source app label -->
+                    <TextBlock x:Name="SourceText"
+                               Grid.Row="0"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="#7C7C8A"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,0,0,1"
+                               Visibility="Collapsed" />
+
+                    <!-- Track Title -->
+                    <TextBlock x:Name="TitleText"
+                               Grid.Row="1"
+                               Text="Nothing playing"
+                               FontFamily="Segoe UI Variable Display, Segoe UI"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               Foreground="#F4F4F6"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <!-- Artist -->
+                    <TextBlock x:Name="ArtistText"
+                               Grid.Row="2"
+                               Text="Play media in any app"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="11.5"
+                               Foreground="#9A9AA8"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,1,0,0" />
+
+                    <!-- Playback controls: strictly Previous / Play-Pause / Next -->
+                    <StackPanel Grid.Row="3"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Bottom"
+                                HorizontalAlignment="Left"
+                                Margin="-4,4,0,-2">
+                        <Button x:Name="PreviousButton"
+                                Style="{StaticResource TransportIconButton}"
+                                ToolTip="Previous"
+                                Click="OnPreviousClick">
+                            <Path Data="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="13"
+                                  Height="13"
+                                  Stretch="Uniform" />
+                        </Button>
+
+                        <Button x:Name="PlayPauseButton"
+                                Style="{StaticResource PlayPauseCircleButton}"
+                                Margin="10,0"
+                                ToolTip="Play / Pause"
+                                Click="OnPlayPauseClick">
+                            <Grid Width="13" Height="13">
+                                <Path x:Name="PlayIcon"
+                                      Data="M8 5v14l11-7z"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      Stretch="Uniform"
+                                      Margin="1.5,0,0,0" />
+                                <Path x:Name="PauseIcon"
+                                      Data="M6 19h4V5H6v14zm8-14v14h4V5h-4z"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      Stretch="Uniform"
+                                      Visibility="Collapsed" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NextButton"
+                                Style="{StaticResource TransportIconButton}"
+                                ToolTip="Next"
+                                Click="OnNextClick">
+                            <Path Data="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="13"
+                                  Height="13"
+                                  Stretch="Uniform" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

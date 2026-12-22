@@ -1,0 +1,42 @@
+# MediaControll
+
+An ultra-minimal compact dark-card Windows 11 media controller that lives in your system tray and works with any app supporting Windows System Media Transport Controls (Spotify, Chrome, Edge, Firefox, VLC, Apple Music, Media Player, and more).
+
+## Features
+- **Minimal dark flyout card** (`344 × 108 px`): album art, source label, track title, artist, and **Previous / Play-Pause / Next** buttons only.
+- **Dynamic tray icon:** changes between **Playing** (equalizer bars + green dot), **Paused** (play triangle), and **Idle** (muted note), adapting to light/dark Windows taskbar themes.
+- **Global hotkey:** `Ctrl + Alt + M` toggles the flyout from anywhere.
+- **Start with Windows:** toggle directly from the tray right-click menu.
+- **Single-instance protection:** prevents duplicate tray icons.
+
+## Controls
+
+| Action | Behavior |
+| --- | --- |
+| **Tray Left-click** | Toggle flyout card |
+| **Tray Double-click** | Play / Pause |
+| **Tray Middle-click** | Play / Pause |
+| **Tray Right-click** | Context menu (`Play`/`Pause`, `Next`, `Previous`, `Start with Windows`, `Exit`) |
+| **`Ctrl + Alt + M`** | Toggle flyout globally |
+| **`Esc`** *(flyout open)* | Hide flyout |
+| **`Space`** *(flyout open)* | Play / Pause |
+| **`←` / `→`** *(flyout open)* | Previous / Next track |
+
+## Build & Run
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows 10/11.
+
+```powershell
+# Build Release
+dotnet build -c Release
+
+# Publish runnable output to .\publish\
+dotnet publish -c Release -o publish
+
+# Run
+.\publish\MediaControll.exe
+```
+
+## Publishing to the Microsoft Store
+
+See [STORE_PUBLISHING.md](STORE_PUBLISHING.md) for the checklist and roadmap.
