@@ -1,13 +1,13 @@
-# Privacy Policy — MediaControl
+# Privacy Policy — Media Control 2027
 
 **Effective date:** December 22, 2026  
-**Developer:** Farhan Elias
+**Developer / Publisher:** Farhan Elias (`farhan10`)
 
-MediaControl ("the App") is a lightweight Windows utility that displays and controls media playback currently active on your device.
+Media Control 2027 ("the App") is a lightweight Windows utility that displays and controls media playback currently active on your device.
 
 ## Data Collection
 
-**MediaControl does not collect, store, transmit, or share any personal data.**
+**Media Control 2027 does not collect, store, transmit, or share any personal data.**
 
 - **No network access:** The App does not connect to the internet or any remote servers.
 - **No analytics or telemetry:** No usage metrics, crash reports, advertising identifiers, or tracking technologies are included.
@@ -23,7 +23,7 @@ To perform its core functionality, the App uses only local Windows APIs on your 
 
 ## Third Parties
 
-MediaControl does not integrate with any third-party analytics, advertising, or cloud services.
+Media Control 2027 does not integrate with any third-party analytics, advertising, or cloud services.
 
 ## Contact
 

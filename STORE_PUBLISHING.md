@@ -27,9 +27,9 @@ A living checklist tracking everything needed to publish **MediaControll** to th
 
 ## Phase 1 — Account & Naming
 - [x] Sign up for a free Individual Developer account at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com) (no $19 fee; Microsoft account + government ID/selfie verification)
-- [ ] Confirm identity verification is approved
-- [ ] Decide on final Store app name (note: `MediaControll` has two `l`s — decide whether to keep it, fix to `MediaControl`, or pick a brand name like `MediaCard` / `TrayPlay` / `MiniMedia`)
-- [ ] Reserve the app name in Microsoft Partner Center
+- [x] Confirm identity verification is approved
+- [x] Decide on final Store app name (**Media Control 2027**)
+- [x] Reserve the app name in Microsoft Partner Center (`farhan10.MediaControl2027`)
 
 ## Phase 2 — Code Changes Required for Store Certification
 - [x] **First-launch visibility:** Automatically show the flyout card on launch (skipped on silent auto-start) and wake/show the existing instance when launched again
@@ -54,11 +54,11 @@ A living checklist tracking everything needed to publish **MediaControll** to th
 - [x] Add `Packaging/Package.appxmanifest` with:
   - [x] `runFullTrust` restricted capability (required for packaged Win32/WPF desktop apps)
   - [x] `uap5:StartupTask` declaration for Store-compliant auto-start (`MediaControllStartup`)
-  - [ ] Replace placeholder `Name` and `Publisher` with exact Partner Center values
-- [x] Add self-contained packaging script (`scripts/build-msix.ps1`)
-- [x] Install Windows SDK (`10.0.26100.7705` — provides `makeappx.exe` and WACK `appcert.exe`)
-- [x] Verify self-contained test MSIX build (`dist\MediaControll_win-x64.msix` packed cleanly with 0 errors)
-- [ ] Rebuild `.msix` with final Partner Center identity, test installing/uninstalling locally, and run **Windows App Certification Kit (WACK)**
+  - [x] Exact Partner Center `Name` (`farhan10.MediaControl2027`), `Publisher`, and `PublisherDisplayName` (`farhan10`)
+- [x] Add self-contained packaging script (`scripts/build-msix.ps1`) with `makepri.exe` resource indexing and debug symbol stripping
+- [x] Install Windows SDK (`10.0.26100.7705` — provides `makeappx.exe`, `makepri.exe`, and WACK `appcert.exe`)
+- [x] Build final Store-ready MSIX (`dist\MediaControl2027_1.0.0.0_x64.msix`)
+- [ ] Optional: self-sign a local test copy to verify MSIX `StartupTask` and run **Windows App Certification Kit (WACK)**
 
 ## Phase 5 — Store Listing & Submission
 - [x] Add Privacy Policy (`PRIVACY.md` — zero data collected; link via GitHub)

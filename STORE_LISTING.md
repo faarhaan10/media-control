@@ -4,10 +4,8 @@ Ready-to-paste copy for Microsoft Partner Center once your developer account is 
 
 ---
 
-## App Name Options
-- **MediaControl** *(recommended — clean spelling)*
-- **TrayPlay — Mini Media Controller**
-- **MediaCard**
+## App Name
+- **Media Control 2027** *(reserved in Microsoft Partner Center — `farhan10.MediaControl2027`)*
 
 ## Category
 - **Primary:** Utilities & tools
@@ -17,7 +15,7 @@ Ready-to-paste copy for Microsoft Partner Center once your developer account is 
 An ultra-minimal dark media controller in your Windows system tray. View album art, skip tracks, and jump back to the playing app with one click.
 
 ## Full Description
-MediaControl keeps your media controls effortless and out of the way. It sits quietly in your Windows system tray and opens a sleek, compact dark card above the taskbar whenever you need it—working automatically with Spotify, YouTube in Chrome/Edge/Firefox, VLC, Apple Music, Media Player, and any app that supports Windows System Media Transport Controls.
+Media Control 2027 keeps your media controls effortless and out of the way. It sits quietly in your Windows system tray and opens a sleek, compact dark card above the taskbar whenever you need it—working automatically with Spotify, YouTube in Chrome/Edge/Firefox, VLC, Apple Music, Media Player, and any app that supports Windows System Media Transport Controls.
 
 Zero clutter. No ads. No accounts. No tracking.
 
