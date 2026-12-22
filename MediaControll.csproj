@@ -9,6 +9,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MediaControll</AssemblyName>
     <RootNamespace>MediaControll</RootNamespace>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>MediaControl</Product>
+    <Authors>Farhan Elias</Authors>
+    <Description>Ultra-minimal Windows 11 system tray media controller</Description>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 

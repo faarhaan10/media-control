@@ -32,38 +32,37 @@ A living checklist tracking everything needed to publish **MediaControll** to th
 - [ ] Reserve the app name in Microsoft Partner Center
 
 ## Phase 2 — Code Changes Required for Store Certification
-- [ ] **First-launch visibility:** Automatically show the flyout card on launch (and wake/toggle the existing instance if launched again) so reviewers and users see UI immediately when clicking **Open** in the Store
-- [ ] **Store-compliant auto-start:** Implement `Windows.ApplicationModel.StartupTask` when running with package identity (MSIX), keeping the `HKCU\...\Run` Registry fallback only for unpackaged/GitHub builds
+- [x] **First-launch visibility:** Automatically show the flyout card on launch (skipped on silent auto-start) and wake/show the existing instance when launched again
+- [x] **Store-compliant auto-start:** Uses `Windows.ApplicationModel.StartupTask` when running with MSIX package identity, keeping the `HKCU\...\Run` Registry fallback for unpackaged/GitHub builds
 - [ ] **Optional polish:**
   - [ ] Tiny Settings dialog/view (custom global hotkey, app version / About)
   - [ ] Friendly notice if `Ctrl + Alt + M` is already claimed by another app
   - [ ] Graceful error handling / logging review
 
 ## Phase 3 — Branding & Store Assets
-- [ ] Create app icon (`.ico` with 16, 24, 32, 48, 64, 128, 256 px)
-- [ ] Generate required MSIX / Store tile PNGs:
-  - [ ] `Square44x44Logo` (and targetsize variants)
-  - [ ] `StoreLogo` (`50×50`)
-  - [ ] `Square150x150Logo` (`150×150`)
-  - [ ] `Wide310x150Logo` (`310×150`)
-  - [ ] `Square310x310Logo` (`310×310`)
+- [x] Create app icon (`Assets/AppIcon.ico` with 16, 24, 32, 48, 64, 128, 256 px)
+- [x] Generate required MSIX / Store tile PNGs via `scripts/generate-assets.ps1`:
+  - [x] `Square44x44Logo` (scale-100, scale-200, and targetsize 24/48 unplated)
+  - [x] `StoreLogo` (`50×50`, scale-200, scale-400)
+  - [x] `Square150x150Logo` (`150×150`, scale-200)
+  - [x] `Wide310x150Logo` (`310×150`)
+  - [x] `Square310x310Logo` (`310×310`)
+  - [x] `SplashScreen` (`620×300`)
 - [ ] Capture 2–4 clean Windows 11 screenshots (e.g., flyout playing music, empty state, tray icon)
 
 ## Phase 4 — MSIX Packaging & Certification
-- [ ] Add `Package.appxmanifest` (or Windows Application Packaging Project) with:
-  - [ ] `runFullTrust` restricted capability (required for packaged Win32/WPF desktop apps)
-  - [ ] `uap5:StartupTask` declaration for Store-compliant auto-start
-  - [ ] Proper publisher identity matching Partner Center
-- [ ] Build a **self-contained** `.msixupload` / `.msix` bundle (so users do not need .NET 10 installed separately)
-- [ ] Test installing and uninstalling the `.msix` locally
-- [ ] Run the **Windows App Certification Kit (WACK)** and resolve any warnings/failures
+- [x] Add `Packaging/Package.appxmanifest` with:
+  - [x] `runFullTrust` restricted capability (required for packaged Win32/WPF desktop apps)
+  - [x] `uap5:StartupTask` declaration for Store-compliant auto-start (`MediaControllStartup`)
+  - [ ] Replace placeholder `Name` and `Publisher` with exact Partner Center values
+- [x] Add self-contained packaging script (`scripts/build-msix.ps1`)
+- [ ] Install Windows SDK (`winget install --id Microsoft.WindowsSDK.10.0.26100 -e`) to get `makeappx.exe`
+- [ ] Build `.msix`, test installing/uninstalling locally, and run **Windows App Certification Kit (WACK)**
 
 ## Phase 5 — Store Listing & Submission
-- [ ] Host a simple Privacy Policy page (e.g., `PRIVACY.md` in the GitHub repo or GitHub Pages) stating zero personal data is collected or transmitted
-- [ ] Write Store listing:
-  - [ ] Short & clear description
-  - [ ] Feature bullets & keyboard/mouse controls
-  - [ ] Search keywords & category (Utilities & tools / Music)
-- [ ] Complete IARC age rating questionnaire & support contact info
-- [ ] Upload `.msixupload`, screenshots, and metadata to Partner Center
+- [x] Add Privacy Policy (`PRIVACY.md` — zero data collected; link via GitHub)
+- [x] Add MIT `LICENSE`
+- [x] Draft Store listing copy (`STORE_LISTING.md` — descriptions, features, keywords, category)
+- [ ] Complete IARC age rating questionnaire & support contact info in Partner Center
+- [ ] Upload `.msix`, screenshots, and metadata to Partner Center
 - [ ] Submit for Microsoft Store certification review

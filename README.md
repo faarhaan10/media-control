@@ -6,7 +6,8 @@ An ultra-minimal compact dark-card Windows 11 media controller that lives in you
 - **Dynamic tray icon:** changes between **Playing** (two rounded pause bars + green dot), **Paused** (rounded play triangle), and **Idle** (muted note), adapting to light/dark Windows taskbar themes.
 - **Global hotkey:** `Ctrl + Alt + M` toggles the flyout from anywhere.
 - **Start with Windows:** toggle directly from the tray right-click menu.
-- **Single-instance protection:** prevents duplicate tray icons.
+- **Single-instance wake-up:** prevents duplicate tray icons and reveals the flyout if launched again.
+- **Store-ready auto-start:** uses `Windows.ApplicationModel.StartupTask` when packaged as MSIX, with Registry fallback for unpackaged builds.
 
 ## Controls
 
@@ -37,6 +38,9 @@ dotnet publish -c Release -o publish
 .\publish\MediaControll.exe
 ```
 
-## Publishing to the Microsoft Store
+## Publishing & Legal
 
-See [STORE_PUBLISHING.md](STORE_PUBLISHING.md) for the checklist and roadmap.
+- Microsoft Store publishing checklist: [STORE_PUBLISHING.md](STORE_PUBLISHING.md)
+- Store listing copy: [STORE_LISTING.md](STORE_LISTING.md)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
+- License: [MIT](LICENSE)

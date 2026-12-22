@@ -87,6 +87,14 @@ public sealed class TrayIconService : IDisposable
         _notifyIcon.MouseDoubleClick += OnNotifyIconMouseDoubleClick;
     }
 
+    public void SetStartupChecked(bool isChecked)
+    {
+        if (_disposed)
+            return;
+
+        _startWithWindowsItem.Checked = isChecked;
+    }
+
     public void UpdateState(MediaState state)
     {
         if (_disposed)

@@ -8,8 +8,11 @@ namespace MediaControll;
 public partial class App : System.Windows.Application
 {
     private const string SingleInstanceMutexName = @"Local\MediaControll_SingleInstance";
+    private const string WakeEventName = @"Local\MediaControll_WakeFlyout";
 
     private Mutex? _instanceMutex;
+    private EventWaitHandle? _wakeEvent;
+    private ManualResetEventSlim? _shutdownEvent;
     private MediaSessionService? _mediaService;
     private TrayIconService? _trayService;
     private GlobalHotkeyService? _hotkeyService;
@@ -29,11 +32,26 @@ public partial class App : System.Windows.Application
         _instanceMutex = new Mutex(initiallyOwned: true, SingleInstanceMutexName, out bool createdNew);
         if (!createdNew)
         {
+            // Wake the running instance so launching again reveals the flyout.
+            try
+            {
+                using var existingWake = EventWaitHandle.OpenExisting(WakeEventName);
+                existingWake.Set();
+            }
+            catch
+            {
+                // Ignore if the wake handle is unavailable.
+            }
+
             _instanceMutex.Dispose();
             _instanceMutex = null;
             Shutdown(0);
             return;
         }
+
+        _wakeEvent = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, WakeEventName);
+        _shutdownEvent = new ManualResetEventSlim(initialState: false);
+        StartWakeListener(_wakeEvent, _shutdownEvent);
 
         _mediaService = new MediaSessionService();
         _flyoutWindow = new FlyoutWindow();
@@ -57,10 +75,11 @@ public partial class App : System.Windows.Application
         _trayService.PlayPauseClicked += (_, _) => _ = _mediaService.TogglePlayPauseAsync();
         _trayService.NextClicked += (_, _) => _ = _mediaService.NextAsync();
         _trayService.PreviousClicked += (_, _) => _ = _mediaService.PreviousAsync();
-        _trayService.StartWithWindowsToggled += (_, _) =>
+        _trayService.StartWithWindowsToggled += async (_, _) =>
         {
-            bool currentlyEnabled = StartupService.IsEnabled();
-            StartupService.SetEnabled(!currentlyEnabled);
+            bool nextEnabled = !StartupService.IsEnabled();
+            bool actualEnabled = await StartupService.SetEnabledAsync(nextEnabled);
+            _ = Dispatcher.BeginInvoke(() => _trayService?.SetStartupChecked(actualEnabled));
         };
         _trayService.ExitClicked += (_, _) => Shutdown(0);
 
@@ -81,7 +100,43 @@ public partial class App : System.Windows.Application
             });
         };
 
+        await StartupService.RefreshStateAsync();
+        _trayService.SetStartupChecked(StartupService.CachedEnabled);
+
         await _mediaService.InitializeAsync();
+
+        // Store certification & UX: show flyout on direct launch (stay silent on login auto-start).
+        if (!StartupService.IsStartedByAutoStart(e.Args))
+        {
+            _flyoutWindow.ShowFlyout();
+        }
+    }
+
+    private void StartWakeListener(EventWaitHandle wakeEvent, ManualResetEventSlim shutdownEvent)
+    {
+        var handles = new WaitHandle[] { wakeEvent, shutdownEvent.WaitHandle };
+        _ = Task.Run(() =>
+        {
+            while (true)
+            {
+                try
+                {
+                    int signaled = WaitHandle.WaitAny(handles);
+                    if (signaled == 0)
+                    {
+                        Dispatcher.BeginInvoke(() => _flyoutWindow?.ShowFlyout());
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+                catch
+                {
+                    break;
+                }
+            }
+        });
     }
 
     private static async Task<int> RunSelfTestAsync()
@@ -99,8 +154,8 @@ public partial class App : System.Windows.Application
                 results.Add("SELF-TEST OK: TrayIconGenerator (Idle, Paused, Playing)");
             }
 
-            _ = StartupService.IsEnabled();
-            results.Add("SELF-TEST OK: StartupService.IsEnabled()");
+            bool startupEnabled = await StartupService.RefreshStateAsync();
+            results.Add($"SELF-TEST OK: StartupService (IsPackaged={StartupService.IsPackaged}, Enabled={startupEnabled})");
 
             var flyout = new FlyoutWindow();
             flyout.UpdateState(MediaState.Empty);
@@ -162,6 +217,8 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _shutdownEvent?.Set();
+
         _hotkeyService?.Dispose();
         _hotkeyService = null;
 
@@ -173,6 +230,12 @@ public partial class App : System.Windows.Application
 
         _flyoutWindow?.Close();
         _flyoutWindow = null;
+
+        _wakeEvent?.Dispose();
+        _wakeEvent = null;
+
+        _shutdownEvent?.Dispose();
+        _shutdownEvent = null;
 
         if (_instanceMutex is not null)
         {
